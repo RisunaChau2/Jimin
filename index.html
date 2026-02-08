@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For the one I love most 🕊️</title>
+    <style>
+        body { 
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; 
+            text-align: center; 
+            background: radial-gradient(circle, #0e1a26 0%, #050a0f 100%);
+            color: #ffffff; 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            justify-content: center; 
+            height: 100vh; 
+            overflow: hidden; 
+            margin: 0; 
+        }
+
+        .container { width: 90%; max-width: 450px; z-index: 2; }
+
+        .video-wrapper { 
+            position: relative; 
+            padding-bottom: 56.25%; 
+            height: 0; 
+            overflow: hidden; 
+            border-radius: 12px; 
+            margin-bottom: 25px; 
+            box-shadow: 0 0 30px rgba(0, 115, 230, 0.2);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .video-wrapper iframe { 
+            position: absolute; 
+            top: 0; 
+            left: 0; 
+            width: 100%; 
+            height: 100%; 
+        }
+
+        .buttons { 
+            display: flex; 
+            flex-direction: column;
+            gap: 15px; 
+            justify-content: center; 
+            align-items: center; 
+            margin-top: 20px; 
+            min-height: 200px;
+        }
+
+        #yesBtn { 
+            background-color: #ffffff; 
+            color: #050a0f; 
+            border: none; 
+            padding: 15px 40px; 
+            font-size: 1.2rem; 
+            border-radius: 50px; 
+            cursor: pointer; 
+            transition: transform 0.2s ease; 
+            z-index: 1000; 
+            font-weight: bold;
+        }
+
+        #noBtn { 
+            background-color: transparent; 
+            color: #555; 
+            border: 1px solid #333; 
+            padding: 10px 25px; 
+            font-size: 1rem; 
+            border-radius: 50px; 
+            cursor: pointer; 
+            transition: 0.2s;
+        }
+
+        h1 { font-size: 1.3rem; font-weight: 300; line-height: 1.5; color: #a5b4fc; }
+        b { color: #fff; text-shadow: 0 0 10px rgba(255,255,255,0.3); }
+
+        #overlay { 
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; 
+            background: #050a0f; z-index: 9999; display: flex; 
+            flex-direction: column; align-items: center; justify-content: center; cursor: pointer; 
+        }
+    </style>
+</head>
+<body>
+
+<div id="overlay" onclick="startEverything()">
+    <div style="font-size: 40px; margin-bottom: 20px;">🕊️</div>
+    <h2 style="font-weight: 200; letter-spacing: 2px;">CLICK TO OPEN</h2>
+    <p style="color: #444; font-size: 0.8rem;">(Turn volume up)</p>
+</div>
+
+<div id="main-content" class="container">
+    <div class="video-wrapper">
+        <iframe id="videoPlayer" src="https://www.youtube.com/embed/V9PVRfjEBTI?enablejsapi=1&mute=1&loop=1&playlist=V9PVRfjEBTI" frameborder="0" allow="autoplay; encrypted-media"></iframe>
+    </div>
+    
+    <h1 id="question">Will you be my Valentine... <br><b>the one I love the most?</b></h1>
+    
+    <div class="buttons">
+        <button id="yesBtn" onclick="celebrate()">Yes</button>
+        <button id="noBtn" onclick="makeYesBigger()">No</button>
+    </div>
+</div>
+
+<script>
+    let scale = 1;
+    const player = document.getElementById('videoPlayer');
+
+    function startEverything() {
+        document.getElementById('overlay').style.display = 'none';
+        // Unmute and play
+        player.src = player.src.replace("mute=1", "mute=0") + "&autoplay=1";
+    }
+
+    function makeYesBigger() {
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        scale += 0.4; 
+        yesBtn.style.transform = `scale(${scale})`;
+        
+        const messages = ["You sure?", "Billie is watching...", "Stick together?", "No choice!", "Click Yes!"];
+        noBtn.innerText = messages[Math.floor(Math.random() * messages.length)];
+        noBtn.style.opacity = Math.max(0.1, 1 - (scale * 0.15));
+    }
+
+    function celebrate() {
+        document.getElementById('main-content').innerHTML = `
+            <h1 style="font-size: 2rem; color: #fff;">Yay! ❤️</h1>
+            <p style="font-size: 1.1rem; color: #a5b4fc;">"Birds of a feather, we should stick together."</p>
+            <div class="video-wrapper">
+                <iframe src="https://www.youtube.com/embed/V9PVRfjEBTI?autoplay=1&start=75" frameborder="0" allow="autoplay"></iframe>
+            </div>
+            <p style="margin-top: 20px; font-style: italic;">I love you the most. 🕊️</p>
+        `;
+    }
+</script>
+</body>
+</html>
+
