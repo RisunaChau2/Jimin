@@ -19,7 +19,7 @@
             margin: 0; 
         }
 
-        .container { width: 90%; max-width: 450px; z-index: 2; }
+        .container { width: 90%; max-width: 450px; z-index: 10; }
 
         .video-wrapper { 
             position: relative; 
@@ -82,6 +82,30 @@
             background: #050a0f; z-index: 9999; display: flex; 
             flex-direction: column; align-items: center; justify-content: center; cursor: pointer; 
         }
+
+        /* --- FLOATING ANIMATIONS --- */
+        .floating-item {
+            position: fixed;
+            user-select: none;
+            pointer-events: none;
+            z-index: 1;
+            animation: floatUp 4s linear forwards;
+        }
+
+        .heart { color: #ff4d6d; font-size: 20px; }
+        
+        .name-float { 
+            color: #a5b4fc; 
+            font-weight: bold; 
+            font-size: 1.2rem; 
+            text-shadow: 0 0 8px rgba(165, 180, 252, 0.6);
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(110vh) scale(0.5); opacity: 0; }
+            20% { opacity: 1; }
+            100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+        }
     </style>
 </head>
 <body>
@@ -94,7 +118,7 @@
 
 <div id="main-content" class="container">
     <div class="video-wrapper">
-        <iframe id="videoPlayer" src="https://www.youtube.com/embed/V9PVRfjEBTI?enablejsapi=1&mute=1&loop=1&playlist=V9PVRfjEBTI" frameborder="0" allow="autoplay; encrypted-media"></iframe>
+        <iframe id="videoPlayer" src="https://www.youtube.com/embed/V9PVRfjEBTI?enablejsapi=1&mute=1&playlist=V9PVRfjEBTI&loop=1" frameborder="0" allow="autoplay; encrypted-media"></iframe>
     </div>
     
     <h1 id="question">Will you be my Valentine... <br><b>the one I love the most?</b></h1>
@@ -105,14 +129,23 @@
     </div>
 </div>
 
+<script src="https://www.youtube.com/iframe_api"></script>
+
 <script>
     let scale = 1;
-    const player = document.getElementById('videoPlayer');
+    let player;
+
+    function onYouTubeIframeAPIReady() {
+        player = new YT.Player('videoPlayer');
+    }
 
     function startEverything() {
         document.getElementById('overlay').style.display = 'none';
-        // Unmute and play
-        player.src = player.src.replace("mute=1", "mute=0") + "&autoplay=1";
+        if (player && player.playVideo) {
+            player.unMute();
+            player.setVolume(100);
+            player.playVideo();
+        }
     }
 
     function makeYesBigger() {
@@ -126,7 +159,21 @@
         noBtn.style.opacity = Math.max(0.1, 1 - (scale * 0.15));
     }
 
+    function spawnItem(type, text) {
+        const item = document.createElement('div');
+        item.classList.add('floating-item', type);
+        item.innerHTML = text;
+        item.style.left = Math.random() * 90 + 5 + 'vw'; // Keep slightly away from edges
+        item.style.animationDuration = (Math.random() * 2 + 3) + 's';
+        document.body.appendChild(item);
+        setTimeout(() => item.remove(), 4500);
+    }
+
     function celebrate() {
+        // Start the fountain of hearts and "Trevor"
+        setInterval(() => spawnItem('heart', '❤️'), 400);
+        setInterval(() => spawnItem('name-float', 'Trevor'), 800);
+
         document.getElementById('main-content').innerHTML = `
             <h1 style="font-size: 2rem; color: #fff;">Yay! ❤️</h1>
             <p style="font-size: 1.1rem; color: #a5b4fc;">"Birds of a feather, we should stick together."</p>
